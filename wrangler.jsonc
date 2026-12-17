@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "ezyy-saving-db",
-      "database_id": "GANTI_DENGAN_DATABASE_ID_D1_KAMU",
+      "database_id": "6382d751-9185-4fa0-891b-5576f0139af9",
       "migrations_dir": "./migrations"
     }
   ],
