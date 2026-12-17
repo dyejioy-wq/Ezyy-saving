@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0b">
+<meta name="app-version" content="2026.12.18-rupiah-fix-2">
+<title>EZYY SAVING — Tabungan Digital</title>
+<style>
+:root{--bg:#080d0b;--panel:#101915;--panel2:#14221b;--line:#24372c;--green:#39e58c;--muted:#91a398;--white:#f1f8f3;--red:#ff7474}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#153b29 0,transparent 34%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.5px;font-size:19px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#55f3a1,#14985a);display:grid;place-items:center;color:#052012;font-weight:950;font-size:20px;box-shadow:0 8px 28px #24d77b33}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:2px;margin-top:2px}.badge{border:1px solid #315c43;color:#8cf4b6;background:#10271b;padding:8px 12px;border-radius:99px;font-size:11px;font-weight:700}
+.screen{display:none}.screen.active{display:block}.auth{max-width:440px;margin:7vh auto;background:#0e1712;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 25px 80px #0008}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800}.auth h1{font-size:29px;margin:10px 0}.sub{color:var(--muted);line-height:1.6;font-size:14px}.field{margin:18px 0}.field label{display:block;font-size:12px;color:#b7c9bd;margin-bottom:8px}.field input{width:100%;background:#09110c;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;outline:none}.field input:focus{border-color:var(--green)}.btn{border:0;border-radius:12px;padding:13px 17px;font-weight:800;background:var(--green);color:#062012}.btn:hover{filter:brightness(1.08)}.btn.full{width:100%}.btn.ghost{background:#17251c;color:#d8f4e2;border:1px solid var(--line)}.switch{color:var(--muted);font-size:13px;text-align:center;margin-top:18px}.switch a{color:var(--green);cursor:pointer;font-weight:700}.notice{font-size:11px;color:#9aada1;line-height:1.5;background:#111e16;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:18px}
+.header{display:flex;justify-content:space-between;align-items:center;margin:26px 0 22px;gap:12px}.welcome h1{font-size:26px;margin:0 0 6px}.welcome p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}.card{background:linear-gradient(145deg,#132219,#0d1510);border:1px solid var(--line);border-radius:19px;padding:20px;min-width:0}.balance{grid-column:span 2;position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #3be58b26;border-radius:50%;right:-65px;top:-110px;box-shadow:0 0 0 24px #3be58b08,0 0 0 50px #3be58b05}.label{color:var(--muted);font-size:12px}.amount{font-size:clamp(27px,5vw,39px);font-weight:850;letter-spacing:-1px;margin:12px 0}.positive{color:var(--green);font-size:12px}.stat{font-size:25px;font-weight:800;margin:13px 0 4px}.progress{height:8px;background:#26372d;border-radius:20px;overflow:hidden;margin:14px 0 8px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#1db96c,#6cf5a8);border-radius:20px;width:0}.quick{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}.quick .btn{min-width:115px}.section{margin-top:20px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.tx{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #203027;gap:10px}.tx:last-child{border:0}.txname{font-size:13px;font-weight:700}.txdate{font-size:11px;color:var(--muted);margin-top:4px}.in{color:var(--green);font-weight:800;font-size:13px}.out{color:var(--red);font-weight:800;font-size:13px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:25px 0}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:5}.modal.show{display:grid}.modalbox{width:min(100%,420px);background:#101a14;border:1px solid var(--line);border-radius:20px;padding:23px}.modalbox h3{margin:0 0 6px}.modalbox .field{margin:14px 0}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1}.footer{text-align:center;color:#607268;font-size:11px;margin:28px 0 8px}.warn{color:#f3d58c}
+@media(max-width:720px){.wrap{padding:16px}.grid{grid-template-columns:1fr 1fr}.balance{grid-column:span 2}.header{align-items:flex-start;flex-direction:column}.auth{margin:4vh auto;padding:23px}.welcome h1{font-size:23px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.balance{grid-column:span 1}.top{margin-bottom:18px}.actions{width:100%}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">E</div><div>EZYY SAVING<small>SAVE SMART • GROW DAILY</small></div></div>
+    <div class="badge">● VIRTUAL SAVING</div>
+  </div>
+
+  <section id="login" class="screen active">
+    <div class="auth">
+      <div class="eyebrow">WELCOME BACK</div><h1>Mulai atur tabunganmu.</h1>
+      <p class="sub">Masuk ke ruang tabungan digital EZYY SAVING.</p>
+      <form id="loginForm">
+        <div class="field"><label>Nama pengguna</label><input id="loginUser" autocomplete="username" placeholder="Masukkan nama pengguna" required></div>
+        <div class="field"><label>Password demo</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div>
+        <button class="btn full">Masuk ke dashboard</button>
+      </form>
+      <div class="switch">Belum punya akun? <a id="toRegister">Buat akun demo</a></div>
+      <div class="notice">Prototype tahap 1. Akun dan catatan saldo disimpan di server lokal. Gunakan password demo yang unik. Saldo ini virtual, bukan uang sungguhan.</div>
+    </div>
+  </section>
+
+  <section id="register" class="screen">
+    <div class="auth">
+      <div class="eyebrow">CREATE YOUR SPACE</div><h1>Buat akun demo.</h1>
+      <p class="sub">Buat profil lokal untuk mencoba dashboard.</p>
+      <form id="registerForm">
+        <div class="field"><label>Nama pengguna</label><input id="regUser" minlength="3" placeholder="Contoh: ezyy123" required></div>
+        <div class="field"><label>Password demo</label><input id="regPass" type="password" minlength="4" placeholder="Minimal 4 karakter" required></div>
+        <button class="btn full">Buat akun</button>
+      </form>
+      <div class="switch">Sudah punya akun? <a id="toLogin">Masuk</a></div>
+      <div class="notice">Gunakan data percobaan saja. Password di-hash di server. Ini tetap prototype dan belum diaudit untuk layanan keuangan.</div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="screen">
+    <div class="header">
+      <div class="welcome"><h1>Halo, <span id="helloName">Ezyy</span> 👋</h1><p>Pelan-pelan, konsisten, sampai tujuan.</p></div>
+      <div class="actions"><button class="btn ghost" id="logout">Keluar</button></div>
+    </div>
+    <div class="grid">
+      <div class="card balance">
+        <div class="label">TOTAL TABUNGAN VIRTUAL</div><div class="amount" id="balance">Rp0</div><div class="positive">● Catatan saldo demo</div>
+        <div class="quick"><button class="btn" id="depositBtn">＋ Tambah</button><button class="btn ghost" id="withdrawBtn">− Tarik</button></div>
+      </div>
+      <div class="card"><div class="label">TARGET TABUNGAN</div><div class="stat" id="targetDisplay">Rp1.000.000</div><div class="muted">Target pribadi</div><button class="btn ghost" id="targetBtn" style="margin-top:15px;width:100%">Atur target</button></div>
+      <div class="card"><div class="label">PROGRES TARGET</div><div class="stat" id="percent">0%</div><div class="progress"><span id="progressBar"></span></div><div class="muted" id="remaining">Mulai menabung hari ini</div></div>
+      <div class="card"><div class="label">TOTAL SETOR</div><div class="stat" id="totalIn">Rp0</div><div class="muted">Akumulasi catatan masuk</div></div>
+      <div class="card"><div class="label">TOTAL PENARIKAN</div><div class="stat" id="totalOut">Rp0</div><div class="muted">Akumulasi catatan keluar</div></div>
+    </div>
+    <div class="section card"><div class="section-head"><h2>Aktivitas terbaru</h2><span class="muted">Riwayat demo</span></div><div id="transactions"><div class="empty">Belum ada transaksi. Tambahkan tabungan pertamamu.</div></div></div>
+    <div class="footer">EZYY SAVING · Dibuat oleh EZYYDYZ · Backend tahap 2 · Saldo virtual</div>
+  </section>
+</div>
+
+<div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle">Tambah tabungan</h3><p class="sub" id="modalDesc">Masukkan nominal dalam rupiah.</p><div class="field"><label id="modalLabel">Nominal (Rp)</label><input id="modalAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 50000 atau 50.000"><small class="muted">Ketik 50000 atau 50.000. Keduanya dihitung sebagai Rp50.000.</small></div><div class="modal-actions"><button class="btn ghost" id="cancelModal">Batal</button><button class="btn" id="confirmModal">Simpan</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+let state=null, action='deposit', transactions=[];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+async function api(url, data, method='POST'){
+  const res=await fetch(url,{method,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});
+  const out=await res.json().catch(()=>({error:'Respons server tidak valid.'}));
+  if(!res.ok) throw new Error(out.error||'Permintaan gagal.');
+  return out;
+}
+function render(){
+ if(!state)return;
+ $('helloName').textContent=state.username;
+ $('balance').textContent=money(state.balance);
+ $('targetDisplay').textContent=money(state.target);
+ $('totalIn').textContent=money(state.totalIn);
+ $('totalOut').textContent=money(state.totalOut);
+ const p=state.target?Math.min(100,Math.floor(state.balance/state.target*100)):0;
+ $('percent').textContent=p+'%';$('progressBar').style.width=p+'%';
+ $('remaining').textContent=state.balance>=state.target?'Target tercapai!':money(state.target-state.balance)+' lagi menuju target';
+ const list=$('transactions');
+ if(!transactions.length){list.innerHTML='<div class="empty">Belum ada transaksi. Tambahkan tabungan pertamamu.</div>';return}
+ list.innerHTML=transactions.map(t=>`<div class="tx"><div><div class="txname">${t.type==='deposit'?'Setor tabungan':'Penarikan tabungan'}</div><div class="txdate">${new Date(t.createdAt).toLocaleString('id-ID')}</div></div><div class="${t.type==='deposit'?'in':'out'}">${t.type==='deposit'?'+':'−'}${money(t.amount)}</div></div>`).join('');
+}
+async function refresh(){const out=await api('/api/me',null,'GET');state=out.user;transactions=out.transactions;render()}
+function message(err){alert(err.message||'Terjadi kesalahan.')}
+$('registerForm').onsubmit=async e=>{e.preventDefault();try{const out=await api('/api/register',{username:$('regUser').value.trim(),password:$('regPass').value});state=out.user;transactions=[];render();show('dashboard')}catch(err){message(err)}};
+$('loginForm').onsubmit=async e=>{e.preventDefault();try{const out=await api('/api/login',{username:$('loginUser').value.trim(),password:$('loginPass').value});state=out.user;await refresh();show('dashboard')}catch(err){message(err)}};
+$('logout').onclick=async()=>{try{await api('/api/logout',{})}catch(e){}state=null;transactions=[];show('login')};
+$('toRegister').onclick=()=>show('register');$('toLogin').onclick=()=>show('login');
+function openModal(type){action=type;$('modalTitle').textContent=type==='deposit'?'Tambah tabungan':type==='withdraw'?'Tarik tabungan':'Atur target';$('modalDesc').textContent=type==='target'?'Tentukan target tabungan dalam rupiah.':'Masukkan nominal rupiah untuk catatan saldo virtual.';$('modalLabel').textContent=type==='target'?'Target (Rp)':'Nominal (Rp)';$('modalAmount').value='';$('modal').classList.add('show')}
+$('depositBtn').onclick=()=>openModal('deposit');$('withdrawBtn').onclick=()=>openModal('withdraw');$('targetBtn').onclick=()=>openModal('target');$('cancelModal').onclick=()=>$('modal').classList.remove('show');
+function parseRupiahInput(value){
+  // Terima angka polos (50000) atau format ribuan Indonesia (50.000).
+  // Tolak koma/desimal agar tidak ada tafsir nominal yang ambigu.
+  const raw=String(value??'').trim();
+  if(!raw || !/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(raw)) return NaN;
+  const compact=raw.replace(/\./g,'');
+  const amount=Number(compact);
+  return Number.isSafeInteger(amount)?amount:NaN;
+}
+$('confirmModal').onclick=async()=>{
+  const button=$('confirmModal');
+  const n=parseRupiahInput($('modalAmount').value);
+  if(!Number.isSafeInteger(n)||n<=0||n>1000000000){
+    alert('Nominal tidak valid. Masukkan 50000 atau 50.000 (maksimal Rp1.000.000.000).');
+    return;
+  }
+  button.disabled=true;
+  const oldText=button.textContent;
+  button.textContent='Menyimpan...';
+  try{
+    if(action==='target'){
+      const out=await api('/api/target',{amount:n});
+      state=out.user;
+    }else{
+      await api('/api/transactions',{type:action,amount:n});
+    }
+    await refresh();
+    $('modal').classList.remove('show');
+  }catch(err){
+    message(err);
+  }finally{
+    button.disabled=false;
+    button.textContent=oldText;
+  }
+};
+(async()=>{try{await refresh();show('dashboard')}catch(e){show('login')}})();
+</script>
+</body>
+  </html>
